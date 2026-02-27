@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kavana's Magical Birthday ❤️</title>
+
+<style>
+body{
+    margin:0;
+    background:black;
+    color:white;
+    font-family:Segoe UI;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+/* 🌌 Stars Background */
+.stars{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:transparent;
+}
+.stars::after{
+    content:"";
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    box-shadow:
+    20px 30px white,100px 150px white,200px 80px white,
+    300px 200px white,400px 100px white,500px 300px white,
+    600px 150px white,700px 250px white,800px 120px white,
+    900px 220px white,1100px 180px white,1300px 260px white;
+    animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{
+    from{opacity:0.5;}
+    to{opacity:1;}
+}
+
+/* Popup */
+#popup{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:999;
+}
+
+button{
+    padding:15px 30px;
+    border-radius:30px;
+    border:none;
+    font-size:18px;
+    background:hotpink;
+    color:white;
+    cursor:pointer;
+}
+
+/* Slideshow */
+.slideshow img{
+    width:300px;
+    border-radius:20px;
+    margin-top:20px;
+}
+
+/* Typewriter */
+#typewriter{
+    margin:40px auto;
+    width:80%;
+    font-size:1.3em;
+    min-height:100px;
+}
+
+/* Heart Rain */
+.heart{
+    position:fixed;
+    color:pink;
+    font-size:20px;
+    animation:fall linear infinite;
+}
+@keyframes fall{
+    0%{transform:translateY(-10px);}
+    100%{transform:translateY(100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<audio id="music" loop>
+  <source src="birthday.mp3" type="audio/mpeg">
+</audio>
+
+<div id="popup">
+    <h1>🌌 Welcome To Your Magical Night Kavana ❤️</h1>
+    <button onclick="startMagic()">Enter Your Fantasy 💖</button>
+</div>
+
+<h1>Happy Birthday My Queen 👑</h1>
+<h2>From Tarun ❤️</h2>
+
+<div class="slideshow">
+    <img id="slide" src="photo1.jpg">
+</div>
+
+<div id="typewriter"></div>
+
+<button onclick="openSecret()">🔐 Open Secret Surprise</button>
+
+<script>
+function startMagic(){
+    document.getElementById("popup").style.display="none";
+    document.getElementById("music").play();
+    startHearts();
+    typeWriter();
+}
+
+/* Heart Rain */
+function startHearts(){
+    setInterval(()=>{
+        const heart=document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML="💖";
+        heart.style.left=Math.random()*window.innerWidth+"px";
+        heart.style.animationDuration=(Math.random()*3+2)+"s";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),5000);
+    },300);
+}
+
+/* Slideshow */
+const images=["photo1.jpg","photo2.jpg"];
+let index=0;
+setInterval(()=>{
+    index=(index+1)%images.length;
+    document.getElementById("slide").src=images[index];
+},3000);
+
+/* Typewriter */
+const text="My dearest Kavana... You are my dream, my happiness, my forever. On this magical night, I promise to always protect your smile and stand by your side. Happy Birthday my love ❤️";
+let i=0;
+function typeWriter(){
+    if(i<text.length){
+        document.getElementById("typewriter").innerHTML+=text.charAt(i);
+        i++;
+        setTimeout(typeWriter,50);
+    }
+}
+
+/* Secret Page */
+function openSecret(){
+    const password=prompt("Enter secret code 💖");
+    if(password==="tarunlove"){
+        window.location.href="secret.html";
+    }else{
+        alert("Wrong code 😜");
+    }
+}
+</script>
+
+</body>
+</html>
